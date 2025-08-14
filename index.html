@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech-Tigers Tile Calculator</title>
+    <link rel="shortcut icon" href="./assets/images/logo/image.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+     <!-- Hamburger Button (Only visible on mobile) -->
+     <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <nav class="sidebar" id="Sidebar" >
+        <!-- Logo tech-tigers Picture will be here and remove the this current logo-->
+        <div class="logo">
+            <img src="./assets/images/logo/image.jpg" alt="Tech-Tigers Logo">
+            <span>Tech-Tigers</span>
+        </div>
+         <!-- Toggle Button -->
+       <button id="toggleSidebar" class="toggle-btn">←</button>
+
+        <!--Nav Bar section- Shoran please add here of dimension-->
+        <a href="#" class="nav-link active" data-section="home"><i class="bi bi-house-door-fill"></i> <span>Home</span></a>
+        <a href="#" class="nav-link" data-section="tile-estimation"><i class="bi bi-calculator-fill"></i> <span>Tile Estimation</span></a>
+        <a href="#" class="nav-link" data-section="survey"><i class="bi bi-pencil-square"></i> <span>Survey</span></a>
+        <a href="#contact-us" class="nav-link" data-section="contact-us"><i class="bi bi-envelope"></i> <span>Contact Us</span></a>
+    </nav>
+    <div class="content" id="mainContent">
+        <div class="theme-toggle">
+            <i class="bi bi-moon-fill" id="themeSwitchIcon"></i>
+        </div>
+
+
+        <section id="home" class="section-container">
+            <div class="heading">
+                <h2 id="header1">
+                    Tile Calculator
+                    <div class="spinning-image-container">
+                        <img src="./assets/images/tiles/Orange-White-Tile.jpg" class="spinning-image" alt="Spinning Image">
+                    </div>
+                </h2>
+                <p class="heading-subtitle">Calculate exactly how many tiles you need for your project with our easy-to-use calculator. Save time, money, and avoid guesswork!</p>
+
+            </div>
+
+            <div class="cta-button">
+                <button id="startCalculation" class="btn btn-primary">Try Calculator Now</button>
+            </div>
+            <center>
+            <div class="home-image">
+                <img src="welcoming-home-page-update.jpg" alt="Beautiful tiled floor" width="600" height="300">
+              </div>
+            </center>
+                
+        
+        
+        
+           
+        </section>
+        
+
+        <section id="tile-estimation" class="section-container" style="display: none;">
+            <div class="heading">
+                <h2>Tile Estimation</h2>
+                <p>Enter your surface dimensions to calculate requirements.</p>
+            </div>
+            <div class="calculator-container">
+                <div class="calculator">
+                    <div class="form-group">
+                        <label>Surface Dimensions (m)</label>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <input type="text" id="width" placeholder="Width of Area">
+                                <span class="unit">meters</span>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" id="length" placeholder="Length of Area">
+                                <span class="unit">meters</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="calculate-btn" class="btn btn-primary">Calculate</button>
+                    </div>
+                </div>
+                <div class="result-box" id="results" style="display: none;">
+                    <h3>Results</h3>
+                    <div class="result-text">
+                        Calculated Surface Area = <b><span id="area-result"></span></b>  m<sup>2</sup>
+                        <br>
+                        You will require <b><span id="tiles-result"></span></b> Square Meters tiles <span class="note">(Including 10% for spares)</span>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button id="print-btn" class="btn btn-secondary">
+                            Print
+                        </button>
+                        <button id="new-calc-btn" class="btn btn-secondary">
+                            Reset
+                        </button>
+                        <button id="doneBtn" class="btn btn-success" style="display: none;">Done</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="error-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-icon">
+                    </div>
+                    <h2>Input Error</h2>
+                    <div id="error-messages">
+                    </div>
+                    <button id="ok-btn" class="ok-btn">OK</button>
+                </div>
+            </div>
+            
+            <div class="print-results">
+                <h2>Tile Calculation Results</h2>
+                <p class="print-result-text">
+                    Calculated Surface Area: <span id="print-area-result" class="highlight-area"></span> m<sup>2</sup> 
+                   <br>
+                    You will require <span id="print-tiles-result" class="highlight-tiles"></span> Square Meters tiles  <span class="note">(Including 10% for spares)</span>
+                </p>
+                <p class="disclaimer">
+                    * Please note that the formula provides estimates only. <br> 
+                    For a more accurate quotation, please contact your nearest store.
+                </p>
+            </div>
+        </section>
+        
+        <!-- Gallery Section -->
+        
+
+
+        <section id="survey" class="section-container" style="display: none;">
+  
+            <div class="heading">
+                <h2>Survey</h2>
+                <!--Fortune Please edit here also when changing perfoming edit the id should correspond with js if changes made because of validation-->
+                <p>Please provide your feedback to help us improve.</p>
+            </div>
+            <div class="calculator-container">
+                <div class="calculator">
+                    <form id="surveyForm">
+                        
+                        <div class="form-group">
+                            <label for="name">Your Name:</label>
+                            <input type="text" id="name" placeholder="Enter your name">
+                            <span class="error-message" id="nameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address:</label>
+                            <input type="email" id="email" placeholder="Enter your email">
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="rating">Rate Your Experience:</label>
+                            <select id="rating">
+                                <option value="">Select a rating</option>
+                                <option value="5">Excellent</option>
+                                <option value="4">Very Good</option>
+                                <option value="3">Good</option>
+                                <option value="2">Fair</option>
+                                <option value="1">Poor</option>
+                            </select>
+                            <span class="error-message" id="ratingError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="feedback">Additional Feedback:</label>
+                            <textarea id="feedback" rows="4" placeholder="Enter your feedback"></textarea>
+                        </div>
+                        <div class="button-group">
+                            <button type="button" id="submitSurveyBtn" class="btn btn-primary">Submit Survey</button>
+                        </div>
+                    
+                    </form>
+                    <div id="thankYouMessage" class="success-message" style="display: none;">
+                        Thank you for your feedback! Redirecting to home page...
+                    </div>
+                </div>
+            </div>
+        </section>
+                <!-- Contact Us Section -->
+                <section id="contact-us" class="section-container" style="display: none;">
+                    <div class="contact-us-content">
+                          <!-- Group Logo -->
+                          <div class="group-logo">
+                            <h3>Tech Tigers</h3>
+                            <img src="./assets/images/logo/image.jpg" alt="Tech Tigers">
+                        </div>
+                        <h2>Contact Us</h2>
+                        <p>Have questions or feedback? Reach out to us!</p>
+        
+                        <!-- Team Members Section -->
+                        <div class="team-members">
+                            <h3>Our Team</h3>
+                            <div class="member">
+                                <img src="./assets/images/developers/Ernest_Malatji.jpg" alt="Member 1">
+                                <a href="https://github.com/ErnestMalatji" target="_blank">GitHub</a>
+                            </div>
+                            <div class="member">
+                                <img src="./assets/images/developers/Milano_Faarland.jpg" alt="Member 2">
+                                <a href="https://github.com/MilanoFaarland" target="_blank">GitHub</a>
+                            </div>
+                            <div class="member">
+                                <img src="./assets/images/developers/Mthokozisi_Justice.jpg" alt="Member 3">
+                                <a href="https://github.com/member1" target="_blank">GitHub</a>
+                            </div>
+                            <div class="member">
+                                <img src="./assets/images/developers/Siyanda_Nkosi.jpg" alt="Member 4">
+                                <a href="https://github.com/Siya-tec" target="_blank">GitHub</a>
+                            </div>
+                            <div class="member">
+                                <img src="./assets/images/developers/Sharon_Lesele.jpg" alt="Member 5">
+                                <a href="https://github.com/sharonlesele-techchbridlefoundation" target="_blank">GitHub</a>
+                            </div>
+                            <div class="member">
+                                <img src="./assets/images/developers/Fortune_Mkhatshwa.jpg" alt="Member 6">
+                                <a href="https://github.com/Fortune-hub-gli" target="_blank">GitHub</a>
+                            </div> 
+                        </div>
+        
+                        <!-- Organization Credit -->
+                        <div class="organization-credit">
+                            <h3>In Collaboration With</h3>
+                            <a href="https://techbridlefoundation.org/" target="_blank">
+                                <img src="https://www.techbridlefoundation.org/assets/images/logo-dark.png" alt="Techbridle Foundation">
+                            </a>
+                        </div>
+                      
+                    </div>
+                </section>
+    </div>
+
+
+    <script src="./assets/scripts/script.js"></script>
+</body>
+</html>
